@@ -48,10 +48,10 @@ class User(AbstractUser):
     email = models.EmailField(max_length=255, unique=True)
     username = None
 
-    first_name = models.CharField(max_length=255)
-    last_name = models.CharField(max_length=255)
+    first_name = models.CharField(max_length=255, help_text="Enter your first name")
+    last_name = models.CharField(max_length=255, help_text="Enter your last name")
 
-    occupation = models.CharField(max_length=255)  # Increased from 15 to 255
+    occupation = models.CharField(max_length=100, help_text="Enter your occupation")
 
     USERNAME_FIELD: str = "email"
     REQUIRED_FIELDS: List[str] = []
@@ -61,3 +61,6 @@ class User(AbstractUser):
     @property
     def full_name(self) -> str:
         return f"{self.first_name} {self.last_name}"
+        
+    def __str__(self):
+        return f"{self.full_name} ({self.email})"
